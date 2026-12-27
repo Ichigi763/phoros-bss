@@ -9100,7 +9100,7 @@ local bR=u()
 if not bP or not bQ or not bR or bQ.Health<=0 then return false end
 
 local bS,bT=pcall(function()
-local bS=z or(F and F.stats and F.stats:get())
+local bS=F and F.Cache and F:Cache()
 return bS and bS.EquippedParachute
 end)
 if bS and type(bT)==(c("eohtfiarowir"))and bT~=(c(""))and bT~=(c("wdgdddagoauu"))then
@@ -51288,7 +51288,7 @@ if not(not bV.farmdupedtokens and not bQ.dupedtokensquest)then
 local c1=az.pickSmiley(bQ)
 if c1 then return(c("whhyfyahosrtuarrgadtaoos")),c1 end
 
-if not aS.Bear then
+
 for c2,c3 in pairs(an.dupedbear)do
 if type(c2)==(c("ryhydoaooauu"))then
 c2=c3
@@ -51299,7 +51299,6 @@ cH=os.clock()
 cI=c2.Name==true and c2.Start or c3
 if cH-cI>10 and not((not bQ.ignorefield or aj(cG))and not(not bQ.ignorefield and aj(cG)==Z)or not(not bQ.avoid or not ak(cG,bQ.avoid)))then
 return(c("whhyfyahosrtisrsgefa")),c2
-end
 end
 end
 end
@@ -52559,7 +52558,7 @@ if not(not bV.farmdupedtokens and not bQ.dupedtokensquest)then
 local c0=az.pickSmiley(bQ)
 if c0 then return(c("whhyfyahosrtuarrgadtaoos")),c0 end
 
-if not aS.Bear then
+
 for c1,c2 in pairs(an.dupedbear)do
 if type(c1)==(c("ryhydoaooauu"))then
 c1=c2
@@ -52568,7 +52567,6 @@ end
 cG=c1.Position-Vector3.new(0,10,0)
 if os.clock()-(c1.Name==true and c1.Start or c2)>10 and not((not bQ.ignorefield or aj(cG))and not(not bQ.ignorefield and aj(cG)==Z)or not(not bQ.avoid or not ak(cG,bQ.avoid)))then
 return(c("whhyfyahosrtisrsgefa")),c1
-end
 end
 end
 end
@@ -54319,73 +54317,76 @@ local bZ=u()
 local b_=w()
 if not bZ or not b_ or b_.Health<=0 then return false end
 local b0=os.clock()
-local b1,b2,b5=nil,nil,math.huge
-local b6=Z.Position
-local b7=Z.Size.X*0.5-2
-local b8=Z.Size.Z*0.5-2
-local ca=false
-for cb,cc in pairs(an.lobs)do
-local cd=b0-(cc.born or b0)
-local ce=(cb and cb.Parent)and cb:FindFirstChild((c("qohqdtsootioydef")))or nil
-local cf=ce and ce:IsA((c("qsgwfisgouiiyyrsdudyatouurypwr")))and ce.Enabled==true
-if cf then
-cc.seenSparkles=true
+local b1,b2,b5,b6=nil,nil,math.huge,math.huge
+local b7=Z.Position
+local b8=Z.Size.X*0.5-2
+local ca=Z.Size.Z*0.5-2
+local cb=false
+for cc,cd in pairs(an.lobs)do
+local ce=b0-(cd.born or b0)
+local cf=(cc and cc.Parent)and cc:FindFirstChild((c("qohqdtsootioydef")))or nil
+local cg=cf and cf:IsA((c("qsgwfisgouiiyyrsdudyatouurypwr")))and cf.Enabled==true
+if cg then
+cd.seenSparkles=true
 end
-local cg=(cc.seenSparkles or cd>0.3)and not cf
-if not cb or not cb.Parent or cg or cd>6 then
-an.lobs[cb]=nil
-ca=true
+local ch=(cd.seenSparkles or ce>0.3)and not cg
+if not cc or not cc.Parent or ch or ce>6 then
+an.lobs[cc]=nil
+cb=true
 else
-local ch=cb.Position
-local ci=(ch-(cc.pos or ch)).Magnitude
-if ci>=0.08 then
-cc.movedAt=b0
+local ci=cc.Position
+local cj=(ci-(cd.pos or ci)).Magnitude
+if cj>=0.08 then
+cd.movedAt=b0
 end
 
-if(ch.Y<=b6.Y-1.5)or(b0-(cc.movedAt or cc.born or b0))>0.65 then
-an.lobs[cb]=nil
-ca=true
+if(ci.Y<=b7.Y-1.5)or(b0-(cd.movedAt or cd.born or b0))>0.65 then
+an.lobs[cc]=nil
+cb=true
 else
-local cj=b0-(cc.t or b0)
-if cj>=0.03 then
-cc.vel=(ch-(cc.pos or ch))/cj
-cc.pos=ch
-cc.t=b0
+local ck=b0-(cd.t or b0)
+if ck>=0.03 then
+cd.vel=(ci-(cd.pos or ci))/ck
+cd.pos=ci
+cd.t=b0
 end
-local ck=math.max(math.abs(ch.X-b6.X),math.abs(ch.Z-b6.Z))
-if ck<=math.max(b7,b8)+22 then
-local cl,cm,cn=cc.vel.X,cc.vel.Y,cc.vel.Z
-local co=bZ.Position.Y+3.0
-local cp,cq=ch.X,ch.Z
-if cm<-1 and ch.Y>co then
-local cr=math.clamp((ch.Y-co)/math.max(-cm,6),0,1.4)
-cp+=cl*cr
-cq+=cn*cr
+local cl=math.max(math.abs(ci.X-b7.X),math.abs(ci.Z-b7.Z))
+if cl<=math.max(b8,ca)+22 then
+local cm,cn,co=cd.vel.X,cd.vel.Y,cd.vel.Z
+local cp=bZ.Position.Y+3.0
+local cq,cr=ci.X,ci.Z
+if cn<-1 and ci.Y>cp then
+local cs=math.clamp((ci.Y-cp)/math.max(-cn,6),0,1.4)
+cq+=cm*cs
+cr+=co*cs
 end
 
-cp=math.clamp(cp,b6.X-b7,b6.X+b7)
-cq=math.clamp(cq,b6.Z-b8,b6.Z+b8)
-local cr=math.sqrt((cp-bZ.Position.X)^2+(cq-bZ.Position.Z)^2)
-local cs=tostring(cb.Name or(c("")))
+cq=math.clamp(cq,b7.X-b8,b7.X+b8)
+cr=math.clamp(cr,b7.Z-ca,b7.Z+ca)
+local cs=math.sqrt((cq-bZ.Position.X)^2+(cr-bZ.Position.Z)^2)
 local ct=(c("wthtdfahpf"))
-local cu=cs:lower()
-if cu:find((c("reggfusaouuuyd")))then ct=(c("weggfusaouuuyd"))
-elseif cu:find((c("rpgdfqah")))or cu:find((c("rphydiaooriw")))then ct=(c("wpgdfqah"))
-elseif cu:find((c("epgydw")))or cu:find((c("rfgddtaioa")))then ct=(c("qpgydw"))
-elseif cu:find((c("edgoddsgoa")))then ct=(c("qdgoddsgoa"))
-elseif cu:find((c("rpghdoao")))then ct=(c("wpghdoao"))
-elseif cu:find((c("rfghdushpd")))then ct=(c("wfghdushpd"))
-elseif cu:find((c("rugydpayosuf")))then ct=(c("wugydpayosuf"))
-elseif cu:find((c("rtgpdp")))then ct=(c("wtgpdp"))
+if cf and cf:IsA((c("qsgwfisgouiiyyrsdudyatouurypwr")))then
+local cu,cv=pcall(function()return cf.Color and cf.Color.Keypoints[1]and cf.Color.Keypoints[1].Value end)
+if cu and cv then
+local cw,cx,cy=cv.R,cv.G,cv.B
+if cw>0.85 and cx>0.85 and cy>0.7 then ct=(c("qdgoddsgoa"))
+elseif cw>0.85 and cx>0.75 and cy<0.35 then ct=(c("weggfusaouuuyd"))
+elseif cy>0.75 and cy>cw*1.3 then ct=(c("wpgdfqah"))
+elseif cw>0.75 and cw>cy*1.5 and cx<0.45 then ct=(c("qpgydw"))
+elseif cx>0.75 and cx>cw*1.2 then ct=(c("wfghdushpd"))
+elseif cw>0.65 and cy>0.65 and cx<0.5 then ct=(c("wugydpayosuf"))
 end
-local cv=r.autofarm.allowedLobs
-local cw=(not cv)or cv.All or cv[ct]==true
-if cw then
-local cx=(r.autofarm.lobInspirePrio~=false and ct==(c("weggfusaouuuyd")))and(cr-200)or cr
-if cx<b5 then
-b5=cx
-b1=cb
-b2=Vector3.new(cp,bZ.Position.Y,cq)
+end
+end
+local cu=r.autofarm.allowedLobs
+local cv=(type(cu)~=(c("ehgwdiauoa")))or cu.All==true or cu[ct]==true
+if cv then
+local cw=(r.autofarm.lobInspirePrio~=false and ct==(c("weggfusaouuuyd")))and(cs-200)or cs
+if cw<b6 then
+b6=cw
+b5=cs
+b1=cc
+b2=Vector3.new(cq,bZ.Position.Y,cr)
 end
 end
 end
@@ -54393,7 +54394,7 @@ end
 end
 end
 if not b1 or not b2 then
-if ca then
+if cb then
 
 a8=0
 end
@@ -72883,7 +72884,7 @@ bI[bK]=nil
 bJ[bK]=nil
 bK+=1
 end
-if bK>bN then
+if bK>bN or bO<0 then
 bK,bN,bO=1,0,0
 end
 
@@ -72976,7 +72977,7 @@ if A.blue and A.blue.pause then A.blue.pause(bQ)end
 if aA.updateIslandAction then aA.updateIslandAction()end
 end)
 
-Y[(c("qoggdasfopioyorygufs"))]=bA.AddSwitch((c("qoggdasfopioyorygufs")),aA.setSnowflakes,r.look,(c("eoggdasfopioyorygufs")),{VersionLabel=(c("qsgodasooquiwpeoseouhgfdeqqp"))})
+Y[(c("qoggdasfopioyorygufs"))]=bA.AddSwitch((c("qoggdasfopioyorygufs")),aA.setSnowflakes,r.look,(c("eoggdasfopioyorygufs")),{VersionLabel=(c("qsgodasooquiwpeoseouhgfdeqqa"))})
 
 bA.Toggle(true)
 
@@ -73985,7 +73986,7 @@ end,(c("rahyfwayopiytsrr")),(c("rfgwfiaiopiftsrsgydtatpiut")))
 bK.AddSwitch((c("wfgwfiaidhyetdethpooohpfiaygwe")),nil,(c("rahyfwayopiytsrr")),(c("rfgwfiaiopuwtretgwdiaqpqut")))
 bK.AddSwitch((c("wfgwfiaidhyoyurdhq")),nil,(c("rahyfwayopiytsrr")),(c("rfgwfiaiorisysef")),{Tooltip=(c("wahyfwaydeiiyoeagqdqgfprisyqtwdgdeaupqraidqsgtddsdfoywefqyadfrsipitdruuqhadisqpqttuoewhffyoduqyeeryqgydosauqtqefqihwfeod"))})
 bK.AddSwitch((c("qsheddaypfiftfrihpdfgfssipthwwghfpsyfyyuyqquha")),nil,(c("rahyfwayopiytsrr")),(c("righdiorowuitprihwdfpfoqigyr")))
-bK.AddDropdown((c("wagddpaypoiwyfigdhdiahow")),{(c("wagddp")),(c("weggfusaouuuyd")),(c("wpghdoao")),(c("wfghdushpd")),(c("wugydpayosuf")),(c("wpgdfqah")),(c("qpgydw")),(c("qdgoddsgoa")),(c("wtgpdp")),(c("wthtdfahpf"))},true,nil,(c("rahyfwayopiytsrr")),(c("ragddpaypoiwyfwegddasg")))
+bK.AddDropdown((c("wagddpaypoiwyfigdhdiahow")),{(c("wagddp")),(c("weggfusaouuuyd")),(c("wfghdushpd")),(c("wugydpayosuf")),(c("wpgdfqah")),(c("qpgydw")),(c("qdgoddsgoa")),(c("wthtdfahpf"))},nil,nil,(c("rahyfwayopiytsrr")),(c("ragddpaypoiwyfwegddasg")),{Multiple=true})
 
 bK.AddSwitch((c("wfgwfiaidhyoydrhhydfsg")),function(bT)
 au(bT)
@@ -78379,17 +78380,23 @@ end
 pcall(function()
 if not t._mmIdPatched and getconnections and setthreadidentity then
 t._mmIdPatched=true
-local cc=h:FindFirstChild((c("wugydoaypfufitrhhidsayshiuyeqqgwdgae")))
-if cc then pcall(function()require(cc).InitListeners()end)end
-local cd=h:FindFirstChild((c("wghudqatpsui")))and h.Events:FindFirstChild((c("wugydoaypfufitrhhidsaysiuwypqhhe")))
-if cd and cd:IsA((c("qpgydoaypsiwideogudusp")))then
-for ce,cf in ipairs(getconnections(cd.OnClientEvent))do
+local cc=h:FindFirstChild((c("wghudqatpsui")))and h.Events:FindFirstChild((c("wugydoaypfufitrhhidsaysiuwypqhhe")))
+if cc and cc:IsA((c("qpgydoaypsiwideogudusp")))then
+local cd=getconnections(cc.OnClientEvent)
+if#cd==0 then
+local ce=h:FindFirstChild((c("wugydoaypfufitrhhidsayshiuyeqqgwdgae")))
+if ce then pcall(function()require(ce).InitListeners()end)end
+cd=getconnections(cc.OnClientEvent)
+end
+for ce,cf in ipairs(cd)do
 local cg=cf.Function
 if cg then
 cf:Disconnect()
-cd.OnClientEvent:Connect(function(ch)
+cc.OnClientEvent:Connect(function(...)
+local ch=getthreadidentity and getthreadidentity()or nil
 setthreadidentity(2)
-cg(ch)
+pcall(cg,...)
+if ch then setthreadidentity(ch)end
 end)
 end
 end
