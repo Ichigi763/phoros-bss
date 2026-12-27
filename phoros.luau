@@ -114,6 +114,8 @@ farmfireflies=false,
 farmfires=false,
 farmfuzzbombs=false,
 farmlobs=true,
+lobInspirePrio=true,
+allowedLobs={All=true},
 farmleaves=false,
 farmmarks=false,
 farmmeteorshowers=false,
@@ -50033,7 +50035,7 @@ if not(not bV.farmdupedtokens and not bQ.dupedtokensquest)then
 local cZ=az.pickSmiley(bQ)
 if cZ then return(c("whhyfyahosrtuarrgadtaoos")),cZ end
 
-if not aS.Bear then
+
 for c_,c0 in pairs(an.dupedbear)do
 if type(c_)==(c("ryhydoaooauu"))then
 c_=c0
@@ -50044,7 +50046,6 @@ cH=os.clock()
 cI=c_.Name==true and c_.Start or c0
 if cH-cI>10 and not((not bQ.ignorefield or aj(cG))and not(not bQ.ignorefield and aj(cG)==Z)or not(not bQ.avoid or not ak(cG,bQ.avoid)))then
 return(c("whhyfyahosrtisrsgefa")),c_
-end
 end
 end
 end
@@ -54365,10 +54366,27 @@ end
 cp=math.clamp(cp,b6.X-b7,b6.X+b7)
 cq=math.clamp(cq,b6.Z-b8,b6.Z+b8)
 local cr=math.sqrt((cp-bZ.Position.X)^2+(cq-bZ.Position.Z)^2)
-if cr<b5 then
-b5=cr
+local cs=tostring(cb.Name or(c("")))
+local ct=(c("wthtdfahpf"))
+local cu=cs:lower()
+if cu:find((c("reggfusaouuuyd")))then ct=(c("weggfusaouuuyd"))
+elseif cu:find((c("rpgdfqah")))or cu:find((c("rphydiaooriw")))then ct=(c("wpgdfqah"))
+elseif cu:find((c("epgydw")))or cu:find((c("rfgddtaioa")))then ct=(c("qpgydw"))
+elseif cu:find((c("edgoddsgoa")))then ct=(c("qdgoddsgoa"))
+elseif cu:find((c("rpghdoao")))then ct=(c("wpghdoao"))
+elseif cu:find((c("rfghdushpd")))then ct=(c("wfghdushpd"))
+elseif cu:find((c("rugydpayosuf")))then ct=(c("wugydpayosuf"))
+elseif cu:find((c("rtgpdp")))then ct=(c("wtgpdp"))
+end
+local cv=r.autofarm.allowedLobs
+local cw=(not cv)or cv.All or cv[ct]==true
+if cw then
+local cx=(r.autofarm.lobInspirePrio~=false and ct==(c("weggfusaouuuyd")))and(cr-200)or cr
+if cx<b5 then
+b5=cx
 b1=cb
 b2=Vector3.new(cp,bZ.Position.Y,cq)
+end
 end
 end
 end
@@ -72958,7 +72976,7 @@ if A.blue and A.blue.pause then A.blue.pause(bQ)end
 if aA.updateIslandAction then aA.updateIslandAction()end
 end)
 
-Y[(c("qoggdasfopioyorygufs"))]=bA.AddSwitch((c("qoggdasfopioyorygufs")),aA.setSnowflakes,r.look,(c("eoggdasfopioyorygufs")),{VersionLabel=(c("qsgodasooquiwpeoseouhgfdeqqo"))})
+Y[(c("qoggdasfopioyorygufs"))]=bA.AddSwitch((c("qoggdasfopioyorygufs")),aA.setSnowflakes,r.look,(c("eoggdasfopioyorygufs")),{VersionLabel=(c("qsgodasooquiwpeoseouhgfdeqqp"))})
 
 bA.Toggle(true)
 
@@ -73966,6 +73984,8 @@ end,(c("rahyfwayopiytsrr")),(c("rfgwfiaiopiftsrsgydtatpiut")))
 
 bK.AddSwitch((c("wfgwfiaidhyetdethpooohpfiaygwe")),nil,(c("rahyfwayopiytsrr")),(c("rfgwfiaiopuwtretgwdiaqpqut")))
 bK.AddSwitch((c("wfgwfiaidhyoyurdhq")),nil,(c("rahyfwayopiytsrr")),(c("rfgwfiaiorisysef")),{Tooltip=(c("wahyfwaydeiiyoeagqdqgfprisyqtwdgdeaupqraidqsgtddsdfoywefqyadfrsipitdruuqhadisqpqttuoewhffyoduqyeeryqgydosauqtqefqihwfeod"))})
+bK.AddSwitch((c("qsheddaypfiftfrihpdfgfssipthwwghfpsyfyyuyqquha")),nil,(c("rahyfwayopiytsrr")),(c("righdiorowuitprihwdfpfoqigyr")))
+bK.AddDropdown((c("wagddpaypoiwyfigdhdiahow")),{(c("wagddp")),(c("weggfusaouuuyd")),(c("wpghdoao")),(c("wfghdushpd")),(c("wugydpayosuf")),(c("wpgdfqah")),(c("qpgydw")),(c("qdgoddsgoa")),(c("wtgpdp")),(c("wthtdfahpf"))},true,nil,(c("rahyfwayopiytsrr")),(c("ragddpaypoiwyfwegddasg")))
 
 bK.AddSwitch((c("wfgwfiaidhyoydrhhydfsg")),function(bT)
 au(bT)
