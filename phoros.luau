@@ -9096,98 +9096,106 @@ local bP=k.Character
 local bQ=w()
 local bR=u()
 if not bP or not bQ or not bR or bQ.Health<=0 then return false end
-local bS=nil
-local bT=false
-local bU=false
-local bV,bW=pcall(function()
+
+local bS,bT=pcall(function()
+local bS=z or(F and F.stats and F.stats:get())
+return bS and bS.EquippedParachute
+end)
+if bS and type(bT)==(c("eohtfiarowir"))and bT~=(c(""))and bT~=(c("wdgdddagoauu"))then
+return false
+end
+local bU=nil
+local bV=false
+local bW=false
+local bX,bY=pcall(function()
 if i.MouseIcon==(c("epgeffaspduiydeaspoigeouiettwyhrfpsyouryieqshdffsustieewqdgpfypyogyeruqyhfpaappqtt"))then
 C.prepareInput()
 C.pressKey(Enum.KeyCode.LeftShift)
 end
-bS=Instance.new((c("wpghdwsraouftsrw")))
-bS.MaxTorque=Vector3.new(0,1e6,0)
-bS.P=4500
-bS.D=800
-bS.CFrame=CFrame.lookAt(bR.Position,Vector3.new(bN.X,bR.Position.Y,bN.Z))
-bS.Parent=bR
+bU=Instance.new((c("wpghdwsraouftsrw")))
+bU.MaxTorque=Vector3.new(0,1e6,0)
+bU.P=4500
+bU.D=800
+bU.CFrame=CFrame.lookAt(bR.Position,Vector3.new(bN.X,bR.Position.Y,bN.Z))
+bU.Parent=bR
 
 bQ:MoveTo(bN)
 bQ.Jump=true
 
-local bV=os.clock()
-local bW=nil
-local bX=0
-local bY=0
-local bZ=false
-local b_=math.huge
-local b0=bR.Position
-local b1=bV
-while os.clock()-bV<3.6 do
+local bX=os.clock()
+local bY=nil
+local bZ=0
+local b_=0
+local b0=false
+local b1=math.huge
+local b2=bR.Position
+local b3=bX
+while os.clock()-bX<3.6 do
 o.Heartbeat:Wait()
 if t.break1 or t.stop or t.fasttween or bQ.Health<=0 or bQ~=w()then
 return false
 end
 if bO then
-local b2=bO()
-if b2 then
-if(b2-bN).Magnitude>1.5 then
-b_=math.huge
+local b4=bO()
+if b4 then
+if(b4-bN).Magnitude>1.5 then
+b1=math.huge
 end
-bN=b2
+bN=b4
 else
 
-if bP:FindFirstChild((c("wdgdddagoauu")))~=nil and not bU then
-bU=true
+if bP:FindFirstChild((c("wdgdddagoauu")))~=nil and not bW then
+bW=true
 C.prepareInput()
 C.pressKey(Enum.KeyCode.Space)
 end
 break
 end
 end
-local b2=os.clock()
-local b3=b2-bV
-local b4=bR.Position
-local b5,b6=bN.X-b4.X,bN.Z-b4.Z
-local b7=math.sqrt(b5*b5+b6*b6)
-if b7<b_ then b_=b7 end
-if b7>1 then
-bS.CFrame=CFrame.lookAt(b4,Vector3.new(bN.X,b4.Y,bN.Z))
+local b4=os.clock()
+local b5=b4-bX
+local b6=bR.Position
+local b7,b8=bN.X-b6.X,bN.Z-b6.Z
+local b9=math.sqrt(b7*b7+b8*b8)
+if b9<b1 then b1=b9 end
+if b9>1 then
+bU.CFrame=CFrame.lookAt(b6,Vector3.new(bN.X,b6.Y,bN.Z))
 end
 bQ:MoveTo(bN)
 
-local b8=bQ.FloorMaterial~=Enum.Material.Air
-if not b8 and not bW then
-bW=b2
+local ca=bQ.FloorMaterial~=Enum.Material.Air
+if not ca and not bY then
+bY=b4
 end
-local b9=bP:FindFirstChild((c("wdgdddagoauu")))~=nil
-if b9 then
-bZ=true
-bT=true
+local cb=bP:FindFirstChild((c("wdgdddagoauu")))~=nil
+if cb then
+b0=true
+bV=true
 end
 
 
-if b2-b1>=0.25 then
-local ca,cb=b4.X-b0.X,b4.Z-b0.Z
-local cc=math.sqrt(ca*ca+cb*cb)
-b0=b4
-b1=b2
-if b7>8 and cc<1.2 then
-if b9 and not bU then
-bU=true
+if b4-b3>=0.25 then
+local cc,cd=b6.X-b2.X,b6.Z-b2.Z
+local ce=math.sqrt(cc*cc+cd*cd)
+b2=b6
+b3=b4
+if b9>8 and ce<1.2 then
+if cb and not bW then
+bW=true
 C.prepareInput()
 C.pressKey(Enum.KeyCode.Space)
 end
 
-local cd=Vector3.new(b5,0,b6)
-if cd.Magnitude>0.1 then
-local ce=cd.Unit
-local cf=Vector3.new(-ce.Z,0,ce.X)
-local cg=bK()
-local ch,ci=pcall(function()
-return workspace:Raycast(b4+Vector3.new(0,3.0,0),cf*8,cg)
+local cf=Vector3.new(b7,0,b8)
+if cf.Magnitude>0.1 then
+local cg=cf.Unit
+local ch=Vector3.new(-cg.Z,0,cg.X)
+local ci=bK()
+local cj,ck=pcall(function()
+return workspace:Raycast(b6+Vector3.new(0,3.0,0),ch*8,ci)
 end)
-local cj=(ch and not ci)and cf or-cf
-bQ:MoveTo(b4+cj*6)
+local cl=(cj and not ck)and ch or-ch
+bQ:MoveTo(b6+cl*6)
 bQ.Jump=true
 task.wait(0.22)
 end
@@ -9196,39 +9204,44 @@ return false
 end
 end
 
-if bW then
-local ca=b2-bW
-local cb=bR.AssemblyLinearVelocity.Y
+if bY then
+local cc=b4-bY
+local cd=bR.AssemblyLinearVelocity.Y
 
-local cc=workspace.Gravity>0 and workspace.Gravity or 196.2
-local cd=bQ.UseJumpPower and bQ.JumpPower or math.sqrt(2*cc*math.max(1,bQ.JumpHeight))
-local ce=(cd*cd)/(2*cc)
-local cf=math.max(0,b4.Y-bN.Y)
-local cg=(70/24)*(ce+cf)
-local ch=math.clamp(cd/cc,0.16,0.42)
+local ce,cf,cg,ch=70,24,0.24,145
+local ci=workspace.Gravity>0 and workspace.Gravity or 196.2
+local cj=bQ.UseJumpPower and bQ.JumpPower or math.sqrt(2*ci*math.max(1,bQ.JumpHeight))
+local ck=(cj*cj)/(2*ci)
+local cl=math.max(0,b6.Y-bN.Y)
+local cm=(ce/cf)*(ck+cl)
+local cn=math.max(cg,math.clamp(cj/ci,0.24,0.42))
 
-if not b9 and bX==0 and(cb<=2 or ca>=ch)then
-bX=1
-bY=b2
+if not cb and bZ==0 and cc>=cg and(cd<=2 or cc>=cn)then
+bZ=1
+b_=b4
 C.prepareInput()
 C.pressKey(Enum.KeyCode.Space)
-elseif not b9 and bX==1 and(b2-bY>=0.14)and cb<-4 then
-bX=2
-bY=b2
+elseif not cb and bZ==1 and(b4-b_>=0.14)and cd<-4 then
+bZ=2
+b_=b4
 C.prepareInput()
 C.pressKey(Enum.KeyCode.Space)
 end
-if bX>=2 and not bZ and(b2-bY>=0.35)then
-bJ=b2+2.0
+if bZ>=2 and not b0 and(b4-b_>=0.35)then
+bJ=b4+2.0
 return false
 end
 
-local ci=(bN-bD).Magnitude<12
-local cj=ci and 16 or(bO and 10 or 14)
-local ck=math.clamp(cj+0.06*cf,10,cg>0 and 20 or 16)
-local cl=b9 and(b7>b_+1.5)and b_<=26
-if b9 and(b7<=ck or cl)and not bU then
-bU=true
+local co=math.max(1,bQ.WalkSpeed)
+local cp=(math.sqrt(cf*cf+2*ci*cl)-cf)/ci
+local cq=math.min(cp,math.max(ce-co,0)/ch)
+local cr=ce*cq-0.5*ch*cq*cq+co*(cp-cq)
+local cs=(bN-bD).Magnitude<12
+local ct=cs and 3.0 or(bO and 1.5 or 2.5)
+local cu=math.clamp(cr+ct,bO and 8 or 10,cm>0 and 28 or 20)
+local cv=cb and(b9>b1+1.5)and b1<=28
+if cb and(b9<=cu or cv)and not bW then
+bW=true
 C.prepareInput()
 C.pressKey(Enum.KeyCode.Space)
 
@@ -9236,22 +9249,22 @@ bQ:MoveTo(bR.Position)
 task.wait(0.1)
 break
 end
-if ca>=0.22 and b8 then
+if cc>=0.22 and ca then
 break
 end
-elseif b3>=0.35 then
-bJ=b2+1.0
+elseif b5>=0.35 then
+bJ=b4+1.0
 return false
 end
 end
-return bT
+return bV
 end)
-if bS then bS:Destroy()end
-if not bV then
+if bU then bU:Destroy()end
+if not bX then
 bJ=os.clock()+1.5
 return false
 end
-return bW==true
+return bY==true
 end
 
 local function bN(bO,bP)
@@ -72819,101 +72832,133 @@ local bC=bA.AddLabel((c("qogyfisdoauuwpqshrfdatphiequtw"))..aa(workspace.ServerT
 bA.AddHorizontalAlignment()
 local bD=bA.AddLabel((c("qpgyduahouueydraspoohf")))
 local bE=bA.AddLabel((c("wrghdsahpurttprshwoooypfuetgysaups")))
-local bF=bA.AddLabel((c("qohqdqatpsegwpug")))
-local bG=bA.AddLabel((c("wygyfwhqdhet")))
+local bF=bA.AddLabel((c("wrghdsahpurtiyrhhqfdgfsaiotpwrsdosgq")))
+local bG=bA.AddLabel((c("qohqdqatpsegwpug")))
+local bH=bA.AddLabel((c("wygyfwhqdhet")))
+
+local bI,bJ={},{}
+local bK,bN=1,0
+local bO,bP=0,0
 
 M:Add((c("qohtdtsgpd")),function()
 while task.wait(1)do
-local bH,bI,bJ,bK,bN=aA.honeyStats()
-bB.Text=(c("qghqfwaroeiwqrig"))..aa(bN)
-bC.Text=(c("qogyfisdoauuwpqshrfdatphiequtw"))..aa(workspace.ServerTime.Value)
-local bO=A and A.leveler
-if bO and bO.status and not bO.run and os.clock()>=(bO.refreshAt or 0)then
-bO.refreshAt=os.clock()+5
-bO.preview()
+local bQ,bR,bS,bT,bU=aA.honeyStats()
+local bV=os.clock()
+if bQ<bP then
+table.clear(bI)
+table.clear(bJ)
+bK,bN,bO=1,0,0
+else
+local bW=bQ-bP
+if bW>0 then
+bN+=1
+bI[bN]=bV
+bJ[bN]=bW
+bO+=bW
 end
-bD.Text=(c("qpgyduahouueydraspoo"))..U(bH)
-bF.Text=(c("qohqdqatpsegwp"))..U(bI)
-bG.Text=(c("wygyfwhqdh"))..U(bJ)
-bE.Text=(c("wrghdsahpurttprshwoooypfuetgysau"))..U(bK)
+end
+bP=bQ
+local bW=bV-3600
+while bK<=bN and bI[bK]<=bW do
+bO-=bJ[bK]
+bI[bK]=nil
+bJ[bK]=nil
+bK+=1
+end
+if bK>bN then
+bK,bN,bO=1,0,0
+end
+
+bB.Text=(c("qghqfwaroeiwqrig"))..aa(bU)
+bC.Text=(c("qogyfisdoauuwpqshrfdatphiequtw"))..aa(workspace.ServerTime.Value)
+local bX=A and A.leveler
+if bX and bX.status and not bX.run and os.clock()>=(bX.refreshAt or 0)then
+bX.refreshAt=os.clock()+5
+bX.preview()
+end
+bD.Text=(c("qpgyduahouueydraspoo"))..U(bQ)
+bG.Text=(c("qohqdqatpsegwp"))..U(bR)
+bH.Text=(c("wygyfwhqdh"))..U(bS)
+bE.Text=(c("wrghdsahpurttprshwoooypfuetgysau"))..U(bT)
+bF.Text=(c("wrghdsahpurtiyrhhqfdgfsaiotpwrsdos"))..U(bO)
 end
 end)
 
 
-function aA.hiveJob(bH,bI,bJ)
-local bK=t.hiveJob
-local bN=aA and aA.progressV2 and aA.progressV2.scheduler
-if not bI then
-if not bK or bK.name~=bH then return end
+function aA.hiveJob(bQ,bR,bS)
+local bT=t.hiveJob
+local bU=aA and aA.progressV2 and aA.progressV2.scheduler
+if not bR then
+if not bT or bT.name~=bQ then return end
 t.hiveJob=nil
-if M:Get(bH)~=coroutine.running()then M:Cancel(bH)end
+if M:Get(bQ)~=coroutine.running()then M:Cancel(bQ)end
 stopMovement()
-if bK.resume and not t.disconnect and not t.closed and not t.basicRoll then
+if bT.resume and not t.disconnect and not t.closed and not t.basicRoll then
 Y[(c("qohtdasadhywthrshwfwsppaigyequ"))].Set(false)
 end
 return
 end
-if bK and bK.name==bH then return end
-if bK or t.basicRoll or t.disconnect or t.closed then
+if bT and bT.name==bQ then return end
+if bT or t.basicRoll or t.disconnect or t.closed then
 if not t.closed then
 ab.Notify((c("qdgwfiatouiayg")),(c("qdgwddsgdhieyuedarfdaypiriyhwthtfpsypsugwhqdgqfosufouperwtgipwspopqqriqhgdfssipqtueswp")))
 end
-if Y[bH]and Y[bH].Set then Y[bH].Set(false)end
+if Y[bQ]and Y[bQ].Set then Y[bQ].Set(false)end
 return
 end
-bK={name=bH,resume=not t.stop}
-t.hiveJob=bK
-if bN and bN.resetActiveTask then bN.resetActiveTask()end
-if bN and bN.releaseFarmOwner then bN.releaseFarmOwner()end
-if bN and bN.note then bN.note((c("rrgpfrahayisys")),1,bH)end
+bT={name=bQ,resume=not t.stop}
+t.hiveJob=bT
+if bU and bU.resetActiveTask then bU.resetActiveTask()end
+if bU and bU.releaseFarmOwner then bU.releaseFarmOwner()end
+if bU and bU.note then bU.note((c("rrgpfrahayisys")),1,bQ)end
 Y[(c("qohtdasadhywthrshwfwsppaigyequ"))].Set(true)
-M:Add(bH,function()
+M:Add(bQ,function()
 task.wait()
-if t.hiveJob~=bK or t.closed then return end
+if t.hiveJob~=bT or t.closed then return end
 if t.disconnect then
-if Y[bH]and Y[bH].Set then Y[bH].Set(false)end
+if Y[bQ]and Y[bQ].Set then Y[bQ].Set(false)end
 return
 end
-local bO,bP=pcall(bJ)
-if not bO then D.warn(bH,tostring(bP))end
+local bV,bW=pcall(bS)
+if not bV then D.warn(bQ,tostring(bW))end
 task.defer(function()
-if t.hiveJob==bK and not t.closed and Y[bH]and Y[bH].Set then
-Y[bH].Set(false)
+if t.hiveJob==bT and not t.closed and Y[bQ]and Y[bQ].Set then
+Y[bQ].Set(false)
 end
 end)
 end)
 end
 
-Y[(c("qohtdasadhywthrshwfwsppaigyequ"))]=bA.AddSwitch((c("qohtdasadhywthrshwfwsppaigyequ")),function(bH)
-if not bH and(t.hiveJob or t.basicRoll or t.disconnect or t.closed)then
+Y[(c("qohtdasadhywthrshwfwsppaigyequ"))]=bA.AddSwitch((c("qohtdasadhywthrshwfwsppaigyequ")),function(bQ)
+if not bQ and(t.hiveJob or t.basicRoll or t.disconnect or t.closed)then
 if not t.closed then
 ab.Notify((c("qdgwfiatouiayg")),(c("wfgpdsarpdidwpeagsdfgfpwuetgwrgrdyatfyugygwigeogsdoarfrqqeghfgsopytyeuwgahfusdpotdraqosedyspieyreuwphsff")))
 Y[(c("qohtdasadhywthrshwfwsppaigyequ"))].Set(true)
 end
 return
 end
-if(not not t.stop)==bH then return end
-t.stop=bH or nil
-local bI=aA and aA.progressV2 and aA.progressV2.scheduler
-if bH then
+if(not not t.stop)==bQ then return end
+t.stop=bQ or nil
+local bR=aA and aA.progressV2 and aA.progressV2.scheduler
+if bQ then
 if M:Get((c("wahyfwayopiytsrr")))then
 M:Cancel((c("wahyfwayopiytsrr")))
 end
 pcall(stopMovement)
-if bI and bI.resetActiveTask then bI.resetActiveTask()end
-if bI and bI.releaseFarmOwner then bI.releaseFarmOwner()else t.farmOwner=nil end
-if bI and bI.note then bI.note((c("eohtdasa")),0,(c("eohtdasaphiwyf")))end
+if bR and bR.resetActiveTask then bR.resetActiveTask()end
+if bR and bR.releaseFarmOwner then bR.releaseFarmOwner()else t.farmOwner=nil end
+if bR and bR.note then bR.note((c("eohtdasa")),0,(c("eohtdasaphiwyf")))end
 elseif r.autofarm.enabled and not(r.misc and r.misc.manualPlay)and not t.closed and not t.disconnect and not M:Get((c("wahyfwayopiytsrr")))then
-if bI and bI.resetActiveTask then bI.resetActiveTask()end
+if bR and bR.resetActiveTask then bR.resetActiveTask()end
 M:Add((c("wahyfwayopiytsrr")),bz)
-if bI and bI.note then bI.note(nil,nil,(c("epgyfushoeiwyf")))end
+if bR and bR.note then bR.note(nil,nil,(c("epgyfushoeiwyf")))end
 end
-A.leveler.pause(bH)
-if A.blue and A.blue.pause then A.blue.pause(bH)end
+A.leveler.pause(bQ)
+if A.blue and A.blue.pause then A.blue.pause(bQ)end
 if aA.updateIslandAction then aA.updateIslandAction()end
 end)
 
-Y[(c("qoggdasfopioyorygufs"))]=bA.AddSwitch((c("qoggdasfopioyorygufs")),aA.setSnowflakes,r.look,(c("eoggdasfopioyorygufs")),{VersionLabel=(c("qsgodasooquiwpeoseouhgfdeqqh"))})
+Y[(c("qoggdasfopioyorygufs"))]=bA.AddSwitch((c("qoggdasfopioyorygufs")),aA.setSnowflakes,r.look,(c("eoggdasfopioyorygufs")),{VersionLabel=(c("qsgodasooquiwpeoseouhgfdeqqo"))})
 
 bA.Toggle(true)
 
