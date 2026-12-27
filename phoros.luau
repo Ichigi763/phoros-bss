@@ -8437,141 +8437,150 @@ else
 table.insert(bN,az.field[af or(c("ryghdsah"))]or az.field.none)
 end
 
-local function bO(bP,bQ)
-local bR=bP.Position
+local bO=os.clock()
+local bP=w()
+local bQ=(bP and bP.WalkSpeed>0)and bP.WalkSpeed or 28
 
-if bH and math.abs(bR.Y-bG.Y)>=6 then
+local function bR(bS,bT)
+local bU=bS.Position
+
+if bH and math.abs(bU.Y-bG.Y)>=6 then
 return false
 end
 
-if bQ and bJ and bK then
-local bS,bT=bR.X-bK.X,bR.Z-bK.Z
+if bT and bJ and bK then
+local bV,bW=bU.X-bK.X,bU.Z-bK.Z
 
-if bJ*bJ<bS*bS+bT*bT then
+if bJ*bJ<bV*bV+bW*bW then
 return false
 end
 end
 
-if bI and ak(bR,bI)then
+local bV=bS.ID and az.map[bS.ID]
+if bV and bV.End and bV.End-bO-0.5<math.sqrt(bC(bU,bG))/bQ then
+return false
+end
+
+if bI and ak(bU,bI)then
 return false
 end
 
 return true
 end
 
-local function bP(bQ)
-return bI or bL or bD.skipoverlap or not(bF.farmballoons2 or bF.farmmarks)or B:check(bQ.Position)
+local function bS(bT)
+return bI or bL or bD.skipoverlap or not(bF.farmballoons2 or bF.farmmarks)or B:check(bT.Position)
 end
 
 
-local bQ,bR
-for bS,bT in ipairs(bN)do
-for bU,bV in pairs(bT.tokenlink)do
-if bO(bV,bE)then
-local bW=bC(bV.Position,bG)
+local bT,bU
+for bV,bW in ipairs(bN)do
+for bX,bY in pairs(bW.tokenlink)do
+if bR(bY,bE)then
+local bZ=bC(bY.Position,bG)
 
-if not bQ or bW<bR then
-bQ,bR=bV,bW
+if not bT or bZ<bU then
+bT,bU=bY,bZ
 end
 end
 end
 end
 
-if bQ then
-return bQ
+if bT then
+return bT
 end
 
 
 if not bM then
-local bS
-
-for bT,bU in ipairs(bN)do
-if not bL then
-for bV,bW in pairs(bU.bufftoken)do
-if bO(bW,bE)then
-local bX=bC(bW.Position,bG)
-
-if not bQ or bX<bR then
-local bY=y(F.BuffTile,bW.Buff)
-local bZ=bY and bY.TimerDur-(os.time()-bY.TimerStart)or 0
-local b_=bY and bZ/bY.TimerDur or 0
-
-if bZ<=4 and(not bQ or b_<bS)then
-bQ,bR,bS=bW,bX,b_
-end
-end
-end
-end
-end
-
-for bV,bW in pairs(bU.priotokenloot)do
-if bO(bW,bE)then
-local bX=bC(bW.Position,bG)
-
-if not bQ or bX<bR then
-bQ,bR=bW,bX
-end
-end
-end
-
-if not bL then
-for bV,bW in pairs(bU.priotoken)do
-if bO(bW,bE)then
-local bX=bC(bW.Position,bG)
-
-if not bQ or bX<bR then
-bQ,bR=bW,bX
-end
-end
-end
-end
-end
-
-if bQ then
-return bQ
-end
-end
-
-
-local bS,bT
-local bU=bD.loot2 or not(bL or bF.ignorehoneytokens)
-
-local function bV(bW,bX)
-if bO(bW,true)and(not bX or bP(bW))then
-local bY=bC(bW.Position,bG)
-
-if not bS or bY<bT then
-bS,bT=bW,bY
-end
-end
-end
+local bV
 
 for bW,bX in ipairs(bN)do
-if bU then
-for bY,bZ in pairs(bX.treattoken)do
-bV(bZ,true)
-end
-end
-
+if not bL then
 for bY,bZ in pairs(bX.bufftoken)do
-bV(bZ,true)
+if bR(bZ,bE)then
+local b_=bC(bZ.Position,bG)
+
+if not bT or b_<bU then
+local b0=y(F.BuffTile,bZ.Buff)
+local b1=b0 and b0.TimerDur-(os.time()-b0.TimerStart)or 0
+local b2=b0 and b1/b0.TimerDur or 0
+
+if b1<=4 and(not bT or b2<bV)then
+bT,bU,bV=bZ,b_,b2
+end
+end
+end
+end
 end
 
-for bY,bZ in pairs(bX.token)do
-bV(bZ,true)
+for bY,bZ in pairs(bX.priotokenloot)do
+if bR(bZ,bE)then
+local b_=bC(bZ.Position,bG)
+
+if not bT or b_<bU then
+bT,bU=bZ,b_
+end
+end
+end
+
+if not bL then
+for bY,bZ in pairs(bX.priotoken)do
+if bR(bZ,bE)then
+local b_=bC(bZ.Position,bG)
+
+if not bT or b_<bU then
+bT,bU=bZ,b_
+end
+end
+end
+end
+end
+
+if bT then
+return bT
+end
+end
+
+
+local bV,bW
+local bX=bD.loot2 or not(bL or bF.ignorehoneytokens)
+
+local function bY(bZ,b_)
+if bR(bZ,true)and(not b_ or bS(bZ))then
+local b0=bC(bZ.Position,bG)
+
+if not bV or b0<bW then
+bV,bW=bZ,b0
+end
+end
+end
+
+for bZ,b_ in ipairs(bN)do
+if bX then
+for b0,b1 in pairs(b_.treattoken)do
+bY(b1,true)
+end
+end
+
+for b0,b1 in pairs(b_.bufftoken)do
+bY(b1,true)
+end
+
+for b0,b1 in pairs(b_.token)do
+bY(b1,true)
 end
 
 if bM then
-for bY,bZ in ipairs({(c("esheddaypsisyersgf")),(c("esheddaypsisyersgfdtaepfur")),(c("ehghdgahowioyqrqgo"))})do
-for b_,b0 in pairs(bX[bZ])do
-bV(b0,false)
+for b0,b1 in ipairs({(c("esheddaypsisyersgf")),(c("esheddaypsisyersgfdtaepfur")),(c("ehghdgahowioyqrqgo"))})do
+for b2,b3 in pairs(b_[b1])do
+bY(b3,false)
 end
 end
 end
 end
 
-if bS then
-return nil,{d=math.sqrt(bT),v=bS}
+if bV then
+return nil,{d=math.sqrt(bW),v=bV}
 end
 end
 
@@ -39504,7 +39513,7 @@ Vector3.new(86,30,557),
 [540]=Vector3.new(-229,66,-110),
 [541]=Vector3.new(-229,66,-97),
 [542]=Vector3.new(-229,66,-84),
-[543]=Vector3.new(-229,66,-71),
+[543]=Vector3.new(-227,66,-68),
 [544]=Vector3.new(-216,66,-214),
 [545]=Vector3.new(-216,66,-201),
 [546]=Vector3.new(-216,66,-188),
@@ -39515,8 +39524,8 @@ Vector3.new(86,30,557),
 [551]=Vector3.new(-216,66,-123),
 [552]=Vector3.new(-216,66,-110),
 [553]=Vector3.new(-216,66,-97),
-[554]=Vector3.new(-216,66,-84),
-[555]=Vector3.new(-216,66,-71),
+[554]=Vector3.new(-223,66,-82),
+[555]=Vector3.new(-218,66,-75),
 [556]=Vector3.new(-203,66,-214),
 [557]=Vector3.new(-203,66,-201),
 [558]=Vector3.new(-203,66,-188),
@@ -72904,7 +72913,7 @@ if A.blue and A.blue.pause then A.blue.pause(bH)end
 if aA.updateIslandAction then aA.updateIslandAction()end
 end)
 
-Y[(c("qoggdasfopioyorygufs"))]=bA.AddSwitch((c("qoggdasfopioyorygufs")),aA.setSnowflakes,r.look,(c("eoggdasfopioyorygufs")),{VersionLabel=(c("qsgodasooquiwpeoseouhgfdeqqg"))})
+Y[(c("qoggdasfopioyorygufs"))]=bA.AddSwitch((c("qoggdasfopioyorygufs")),aA.setSnowflakes,r.look,(c("eoggdasfopioyorygufs")),{VersionLabel=(c("qsgodasooquiwpeoseouhgfdeqqh"))})
 
 bA.Toggle(true)
 
@@ -78301,11 +78310,27 @@ M:Add((c("wahyfwayopiytsrr")),bz)
 end
 end
 
-local cc=workspace.Gates:FindFirstChild((c("uasyoyoooaiwwpwpgefdao")))
 
-if cc then
-cc.Frame.CanCollide=false
+pcall(function()
+if not t._mmIdPatched and getconnections and setthreadidentity then
+t._mmIdPatched=true
+local cc=h:FindFirstChild((c("wugydoaypfufitrhhidsayshiuyeqqgwdgae")))
+if cc then pcall(function()require(cc).InitListeners()end)end
+local cd=h:FindFirstChild((c("wghudqatpsui")))and h.Events:FindFirstChild((c("wugydoaypfufitrhhidsaysiuwypqhhe")))
+if cd and cd:IsA((c("qpgydoaypsiwideogudusp")))then
+for ce,cf in ipairs(getconnections(cd.OnClientEvent))do
+local cg=cf.Function
+if cg then
+cf:Disconnect()
+cd.OnClientEvent:Connect(function(ch)
+setthreadidentity(2)
+cg(ch)
+end)
 end
+end
+end
+end
+end)
 
 b2.SetVisible(true)
 b7.SetVisible(true)
@@ -78317,9 +78342,9 @@ UserSettings().GameSettings.TouchCameraMovementMode=1
 end)
 
 pcall(function()
-for cd,ce in ipairs(workspace.Decorations[(c("whgpdtaioqiayfigdgdpsgppriitqqgadi"))]:GetChildren())do
-if ce:FindFirstChild((c("qhghfqapoiyfyieagufaaoowur")))then
-ce.CanTouch=true
+for cc,cd in ipairs(workspace.Decorations[(c("whgpdtaioqiayfigdgdpsgppriitqqgadi"))]:GetChildren())do
+if cd:FindFirstChild((c("qhghfqapoiyfyieagufaaoowur")))then
+cd.CanTouch=true
 end
 end
 
@@ -78346,7 +78371,7 @@ b0.AddSwitch((c("qghrdqgasdipyoedhioooapgigyoqtht")),nil,(c("efgwfisp")),(c("eog
 
 Y[(c("qghrdqgasfiwyfigdqdparpdioye"))]=b2
 local cb=nil
-local cc=nil
+local cd=nil
 
 if r.vars.walkspeed>90 then
 r.vars.walkspeed=90
@@ -78828,10 +78853,10 @@ end
 
 for b8,ca in ipairs(workspace.HivePlatforms:GetChildren())do
 local cb=ca:FindFirstChild((c("wogpfiaporiw")))
-local cc=ca.PlayerRef.Value
+local cd=ca.PlayerRef.Value
 
 if cb then
-cb.SurfaceGui.TextLabel.Text=cc and cc.Name or(c(""))
+cb.SurfaceGui.TextLabel.Text=cd and cd.Name or(c(""))
 end
 end
 end
@@ -78960,8 +78985,8 @@ local ca
 
 ca=hookfunction(b8,function(...)
 local cb={...}
-local cc,ce=cb[1],cb[2]
-if not cc or not ce or not an or aU:LocalFX(cc,ce)then
+local cd,ce=cb[1],cb[2]
+if not cd or not ce or not an or aU:LocalFX(cd,ce)then
 return ca(...)
 end
 end)
@@ -78987,8 +79012,8 @@ local ca
 
 ca=hookfunction(b8,function(...)
 local cb={...}
-local cc,ce=cb[1],cb[2]
-if not cc or not ce or not an or aU:LocalFX(cc,ce)then
+local cd,ce=cb[1],cb[2]
+if not cd or not ce or not an or aU:LocalFX(cd,ce)then
 return ca(...)
 end
 end)
@@ -79023,20 +79048,20 @@ end)
 aU.list[b8.Spawn]=true
 local cb
 
-cb=hookfunction(b8.Destroy,function(cc,ce)
-if not cc or not an then
-return cb(cc,ce)
+cb=hookfunction(b8.Destroy,function(cd,ce)
+if not cd or not an then
+return cb(cd,ce)
 else
-aU.DupedTokenDestroy(cc)
+aU.DupedTokenDestroy(cd)
 end
 end)
 
 aU.list[b8.Destroy]=true
-local cc
+local cd
 
-cc=hookfunction(b8.Charge,function(ce)
+cd=hookfunction(b8.Charge,function(ce)
 if not ce or not an then
-return cc(ce)
+return cd(ce)
 else
 aU.DupedTokenCharge(ce)
 end
